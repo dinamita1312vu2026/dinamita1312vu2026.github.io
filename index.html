@@ -210,11 +210,15 @@ $('#pm').onclick=()=>shift(-1);$('#nm').onclick=()=>shift(1);
 const openS=id=>{$('#bd').classList.add('open');$('#'+id).classList.add('open');document.documentElement.classList.add('lock')},closeS=()=>{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();$$('.open').forEach(e=>e.classList.remove('open'));document.documentElement.classList.remove('lock');window.scrollTo(0,0)};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeS()});
 $('#bd').onclick=closeS;
 $('#bd').addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
-$$('.sheet').forEach(sh=>{const g=sh.querySelector('.grab');let y0=null,dy=0;
-  g.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;dy=0;sh.style.transition='none'},{passive:true});
-  g.addEventListener('touchmove',e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);sh.style.transform='translateY('+dy+'px)';e.preventDefault()},{passive:false});
-  const fin=()=>{if(y0===null)return;y0=null;sh.style.transition='';const c=dy>90;if(c)closeS();sh.style.transform='';dy=0};
-  g.addEventListener('touchend',fin);g.addEventListener('touchcancel',fin);g.addEventListener('click',closeS)});
+/* las hojas se arrastran desde cualquier punto (si el contenido está arriba del todo) */
+$$('.sheet').forEach(sh=>{let y0=null,x0=0,dy=0,mode=0;
+  sh.addEventListener('touchstart',e=>{if(e.touches.length>1){mode=2;return}y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0;mode=0},{passive:true});
+  sh.addEventListener('touchmove',e=>{if(y0===null||mode===2)return;const t=e.touches[0],ay=t.clientY-y0,ax=t.clientX-x0;
+    if(mode===0){if(Math.abs(ax)>Math.abs(ay)&&Math.abs(ax)>6){mode=2;return}if(Math.abs(ay)<6)return;if(ay>0&&sh.scrollTop<=0){mode=1;sh.style.transition='none'}else{mode=2;return}}
+    if(mode===1){dy=Math.max(0,ay);sh.style.transform='translateY('+dy+'px)';e.preventDefault()}},{passive:false});
+  const fin=()=>{if(mode===1){sh.style.transition='';const c=dy>90;if(c)closeS();sh.style.transform=''}y0=null;dy=0;mode=0};
+  sh.addEventListener('touchend',fin);sh.addEventListener('touchcancel',fin);
+  sh.querySelector('.grab').addEventListener('click',closeS)});
 const twice=(b,txt,fn)=>{if(b.dataset.arm){delete b.dataset.arm;b.textContent=b.dataset.o;fn();return}b.dataset.o=b.textContent;b.dataset.arm=1;b.textContent=txt;setTimeout(()=>{if(b.dataset.arm){delete b.dataset.arm;b.textContent=b.dataset.o}},4000)};
 function drawSheet(){
   $$('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.t===tipo));$$('#aseg button').forEach(b=>b.classList.toggle('on',b.dataset.a===acct));$('#acL').textContent=tipo==='traspaso'?'Sale de (pasa a la otra cuenta)':'Cuenta';$('#catL').hidden=$('#chips').hidden=tipo==='traspaso';$('#av').textContent=tipo==='ingreso'?'':'Disponible: '+eur(bal()[acct]);
