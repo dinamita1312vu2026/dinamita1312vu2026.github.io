@@ -40,7 +40,7 @@ small,.m{color:var(--mut)}small{font-size:12px}.hb{display:flex;gap:8px}
 .cb{margin-bottom:12px}.cr{display:flex;justify-content:space-between;margin-bottom:6px}.tr{height:8px;background:var(--inp);border-radius:99px;overflow:hidden}.tr i{display:block;height:100%;background:var(--acc);border-radius:99px}
 .bars{display:flex;gap:8px;align-items:flex-end;height:140px}.bc{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
 .bb{width:100%;background:var(--line);border-radius:8px 8px 4px 4px;min-height:4px;max-height:calc(100% - 40px)}.bb.on{background:var(--acc)}.bv{font-size:11px;color:var(--mut)}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:space-around;align-items:flex-end;background:var(--bg);border-top:1px solid var(--line);padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px))}
+nav{position:fixed;left:12px;right:12px;bottom:8px;z-index:10;display:flex;justify-content:space-around;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:8px 10px;box-shadow:0 8px 28px rgba(0,0,0,.55)}
 .tb{flex:1;background:none;border:0;color:var(--mut);font:600 11px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;cursor:pointer}.tb.on{color:var(--acc)}.tb svg{width:24px;height:24px}
 .plus{width:58px;height:58px;border-radius:50%;border:0;background:var(--acc);color:#111;font:500 34px/1 Inter,sans-serif;margin-top:-26px;box-shadow:0 6px 20px rgba(240,185,11,.35);cursor:pointer}
 .bd{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;touch-action:none}.bd.open{opacity:1;pointer-events:auto}
@@ -241,7 +241,7 @@ $('#bkR').onclick=function(){
 $('#wipe').onclick=function(){twice(this,'¿Seguro? Se borra todo',()=>{S={base:{e:0,t:0},hide:S.hide,mov:[]};save();render();closeS()})};
 const probe=css=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:0;top:0;width:1px;visibility:hidden;pointer-events:none;'+css;document.body.appendChild(d);const h=d.getBoundingClientRect().height;d.remove();return h};
 /* En apps de inicio de iOS 26 la ventana mide menos que la pantalla: la barra va pegada al borde real de la ventana */
-const navFit=()=>{const corta=screen.height-innerHeight>20;$('nav').style.paddingBottom=(corta?6:8+probe('height:env(safe-area-inset-bottom,0px)'))+'px'};
+const navFit=()=>{const corta=screen.height-innerHeight>20;$('nav').style.bottom=(corta?8:8+probe('height:env(safe-area-inset-bottom,0px)'))+'px'};
 navFit();addEventListener('resize',navFit);addEventListener('pageshow',navFit);
 render();
 </script>
