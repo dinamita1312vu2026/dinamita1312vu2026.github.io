@@ -251,11 +251,11 @@ $('#bkR').onclick=function(){
   twice(this,'Reemplazará tus datos. ¿Seguro?',()=>{S=norm(d);save();render();closeS()});
 };
 $('#wipe').onclick=function(){twice(this,'¿Seguro? Se borra todo',()=>{S={base:{e:0,t:0},hide:S.hide,mov:[]};save();render();closeS()})};
-const CALK='fin-cal';let C={m:0,a:0};try{Object.assign(C,JSON.parse(localStorage.getItem(CALK)||'{}'))}catch(e){}
+const CALK='fin-cal2';let C={m:0,a:0};try{Object.assign(C,JSON.parse(localStorage.getItem(CALK)||'{}'))}catch(e){}
 const MODOS=['0 · pegada abajo (bottom:0)','1 · 100lvh','2 · screen.height','3 · innerHeight'];
 const probe=css=>{const d=document.createElement('div');d.style.cssText='position:fixed;left:0;top:0;width:1px;visibility:hidden;pointer-events:none;'+css;document.body.appendChild(d);const h=d.getBoundingClientRect().height;d.remove();return Math.round(h*10)/10};
 function calApply(){
-  const n=$('nav'),a=C.a;n.style.paddingBottom='calc(8px + env(safe-area-inset-bottom,0px) + '+Math.max(a,0)+'px)';
+  const n=$('nav'),a=C.a;const corta=screen.height-innerHeight>20,base=corta?6:8+probe('height:env(safe-area-inset-bottom,0px)');n.style.paddingBottom=(base+Math.max(a,0))+'px';
   if(C.m===0){n.style.top='auto';n.style.bottom=(-a)+'px'}
   else{n.style.bottom='auto';n.style.top='0px';const H=n.offsetHeight,X=C.m===1?probe('height:100lvh'):C.m===2?screen.height:innerHeight;n.style.top=(X+a-H)+'px'}
   const vv=window.visualViewport,r=n.getBoundingClientRect();
