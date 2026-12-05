@@ -1,1 +1,2 @@
-# dinamita1312vu2026.github.io
+# Pero no pasa nada, porque todo pasa. ¬ Dinamita1312 Studio
+Lealtad, honor y respeto, lo demás te lo dejo para ti, todo, para ti. El dinero te hace parecer que eres el más importante, fuerte, poderoso y hasta el más inteligente, hasta que las cadenas de oro no pueden defenderte, los relojes no puedan hablar por ti y los billetes no te den la respuesta (me creo que soy Sócrates intentando concienciar el planeta) gira pronto guárdate 30€ no quiero quejas porfavor os quiero mis prim@s
